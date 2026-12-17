@@ -1,0 +1,153 @@
+/* 분위기: 깔끔한 / 모던한 / 느낌있는 — 흰 배경, 아래쪽 얇은 선, 차분한 커피색 포인트 */
+.header {
+  --header-text: #2b2623;
+  --header-sub: #8a817a;
+  --header-point: #7a5c45;
+  --header-line: #e8e4df;
+
+  background: #fff;
+  border-bottom: 1px solid var(--header-line);
+}
+
+.header button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* 위 작은 줄: 유틸 메뉴 */
+.header__util {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 24px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.header__util-list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__util-link {
+  font-size: 12px;
+  color: var(--header-sub);
+}
+
+.header__util-link:hover {
+  color: var(--header-text);
+}
+
+/* 메인 줄: 로고 / 카테고리 / 아이콘 */
+.header__main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--header-text);
+}
+
+.header__logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.header__nav {
+  flex: 1;
+}
+
+.header__nav-list {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.header__nav-link {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.header__nav-link:hover {
+  color: var(--header-point);
+  border-bottom-color: var(--header-point);
+}
+
+.header__icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header__icon {
+  position: relative;
+  display: flex;
+  padding: 4px;
+}
+
+.header__icon:hover {
+  color: var(--header-point);
+}
+
+.header__badge {
+  position: absolute;
+  top: -2px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--header-text);
+  color: #fff;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* 휴대폰: 카테고리 메뉴를 아래 줄로 내리고 옆으로 밀어 보기 */
+@media (max-width: 768px) {
+  .header__util {
+    padding: 8px 16px 0;
+  }
+
+  .header__main {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 16px 12px;
+    gap: 12px;
+  }
+
+  .header__logo {
+    font-size: 20px;
+  }
+
+  .header__nav {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+
+  .header__nav-list {
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .header__nav-link {
+    font-size: 14px;
+  }
+}
